@@ -109,9 +109,21 @@ const v = $("bg");
 v.onloadeddata = () => $("sound").hidden = false;
 v.onerror = () => v.remove();
 if (v.error) v.remove(); else if (v.readyState >= 2) $("sound").hidden = false;
+const label = () => $("sound").textContent = v.muted ? "เปิดเสียง ♪" : "ปิดเสียง ♪";
+const first = e => {
+  if (e.target.closest("#sound")) return;
+  document.removeEventListener("click", first, true);
+  v.muted = false; v.play().then(label).catch(() => {});
+};
+v.volume = 0.4;
+v.muted = false;
+v.play().then(label).catch(() => {
+  v.muted = true; v.play().catch(() => {}); label();
+  document.addEventListener("click", first, true);
+});
 $("sound").onclick = () => {
-  v.muted = !v.muted; v.play();
-  $("sound").textContent = v.muted ? "เปิดเสียง ♪" : "ปิดเสียง ♪";
+  document.removeEventListener("click", first, true);
+  v.muted = !v.muted; v.play().catch(() => {}); label();
 };
 </script>
 </body>
