@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tuna | Wanna be my friends?</title>
+<link href="https://fonts.googleapis.com/css2?family=Itim&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#4b3552;--paper:#fffafc99;--bg:#f7cfe0;--dot:#fff7;--bubble:#ffe6f0;--spring:cubic-bezier(.34,1.45,.5,1)}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--ink:#fbeaf4;--paper:#33253f99;--bg:#211a30;--dot:#fff1;--bubble:#49345a}}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:32px 20px;font-family:Itim,sans-serif;color:var(--ink);background:radial-gradient(var(--dot) 18%,transparent 20%) 0 0/28px 28px var(--bg)}
+#bg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.card{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);position:relative;width:100%;max-width:350px;background:var(--paper);border-radius:28px;padding:34px 22px 22px;text-align:center;box-shadow:8px 10px 0 #9a5b7f33;animation:pop .7s var(--spring) both}
+.card::before{content:"";position:absolute;top:-12px;left:50%;width:110px;height:28px;margin-left:-55px;background:#b9dcf5cc;transform:rotate(-4deg)}
+.ava{position:relative;width:156px;height:156px;margin:0 auto;padding:7px;border:3px dashed #f28ab2;border-radius:50%}
+.ava div{width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--bubble);display:grid;place-items:center;font-size:3.5rem;position:relative}
+.ava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hello{margin-top:14px;font-size:1.05rem;color:#d4578a}
+h1{font-size:2rem;font-weight:400}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+button,.links a{position:relative;overflow:hidden;font:1.05rem Itim,sans-serif;color:#43294a;border:0;cursor:pointer;text-decoration:none;transition:transform .35s var(--spring),box-shadow .2s}
+.btn{display:block;padding:14px 8px;border-radius:18px;box-shadow:0 5px 0 #4b355226}
+@media(hover:hover){.btn:hover,.more:hover{transform:translateY(-3px)}}
+.btn:active,.more:active{transform:translateY(4px) scale(.96);box-shadow:0 1px 0 #4b355226}
+:focus-visible{outline:3px solid #e8689b;outline-offset:3px}
+.more{padding:8px 18px;border-radius:99px;background:var(--bubble);color:var(--ink)}
+.rip{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;background:#fff;pointer-events:none;animation:rip .6s ease-out forwards}
+dialog{-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);position:fixed;inset:auto 0 0;margin:0 auto;width:100%;max-width:420px;max-height:85vh;border:0;border-radius:30px 30px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom));background:var(--paper);color:var(--ink);overflow-y:auto}
+dialog[open]{animation:sheet .5s var(--spring)}
+dialog.bye{animation:sheet .25s ease-in reverse forwards}
+dialog::backdrop{background:#2a153040}
+.say{width:fit-content;max-width:92%;margin-bottom:10px;padding:11px 15px;line-height:1.65;background:var(--bubble);border-radius:6px 20px 20px 20px;text-align:left;animation:pop .5s var(--spring) both}
+.close{display:block;margin:14px auto 0}
+#sound{position:fixed;right:14px;top:calc(14px + env(safe-area-inset-top));padding:8px 14px;border-radius:99px;background:#fffc}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.9)}}
+@keyframes sheet{from{transform:translateY(100%)}}
+@keyframes rip{to{transform:scale(14);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
+</style>
+</head>
+<body>
+<video id="bg" src="bg.mp4" autoplay loop muted playsinline></video>
+<button id="sound" hidden>เปิดเสียง ♪</button>
+<main class="card">
+  <div class="ava"><div>🐱<img src="avatar.jpg" alt="รูปโปรไฟล์ของทูน่า" onerror="this.remove()"></div></div>
+  <p class="hello">Wanna be my friends? ♡</p>
+  <h1>Tuna</h1>
+  <nav class="links">
+    <button class="btn" id="discord" style="background:#cdd1ff">Discord</button>
+    <a class="btn" id="ig" style="background:#ffc7dc" target="_blank" rel="noopener">Instagram</a>
+    <a class="btn" id="fb" style="background:#c4e1ff" target="_blank" rel="noopener">Facebook</a>
+    <a class="btn" id="rb" style="background:#ffe6ad" target="_blank" rel="noopener">Roblox</a>
+  </nav>
+  <button class="more" id="open">ทำความรู้จักกันหน่อย ✿</button>
+</main>
+<dialog id="about" aria-label="ทำความรู้จัก">
+  <p class="say">ฮาย~ สวัสดีค้าผม ชื่อ เปา แต่คนส่วนมากจะเรียกว่าทูน่า ยังไงก็ได้ตามสะดวกเลย</p>
+  <p class="say">หื้ม~..? เกมส์ที่ชอบเล่นหรอ ก็พวก Genshin , HSR , MLBB , Arknight , Roblox ประมาณนี้นะคร่าวๆ</p>
+  <p class="say">อยากรู้งานอดิเรกงั้นหรอ ? ได้สิ~ มีวาดภาพ ฟังเพลง</p>
+  <p class="say">แล้วก็มีร้านขายของเล็กๆด้วยนะ~ รับเติมเกมด้วยแหละ เกมไหนมี UID รับเติมหมดเลย</p>
+  <p class="say">รับออกแบบเว็บไซต์ กับ ปั้นโมเดลด้วยน้า~♡</p>
+  <button class="more close" id="close">ปิดก่อนน้า</button>
+</dialog>
+<script>
+// ===== แก้ตรงนี้ =====
+const DISCORD = "oguri_simp";
+const IG = "https://www.instagram.com/tunainyourheart?bqrl=c243cXg4ZG1mYjBx";
+const FB = "https://www.facebook.com/share/1APvYtwLBG/";
+const ROBLOX = "https://www.roblox.com/users/2297204228/profile";
+// ====================
+const $ = id => document.getElementById(id);
+$("ig").href = IG; $("fb").href = FB; $("rb").href = ROBLOX;
+
+let timer;
+$("discord").onclick = async () => {
+  try { await navigator.clipboard.writeText(DISCORD); $("discord").textContent = "คัดลอกแล้ว ✓"; }
+  catch { $("discord").textContent = DISCORD; }
+  clearTimeout(timer);
+  timer = setTimeout(() => $("discord").textContent = "Discord", 1800);
+};
+
+const box = $("about");
+const shut = () => {
+  box.classList.add("bye");
+  setTimeout(() => { box.close(); box.classList.remove("bye"); }, 240);
+};
+$("open").onclick = () => {
+  box.querySelectorAll(".say").forEach((p, i) => p.style.animationDelay = .2 + i * .35 + "s");
+  box.showModal();
+  box.scrollTop = 0;
+};
+$("close").onclick = shut;
+box.oncancel = e => { e.preventDefault(); shut(); };
+box.onclick = e => { if (e.target === box && e.clientY < box.getBoundingClientRect().top) shut(); };
+
+document.addEventListener("pointerdown", e => {
+  const b = e.target.closest("button,.btn");
+  if (!b) return;
+  const r = b.getBoundingClientRect(), s = document.createElement("span");
+  s.className = "rip";
+  s.style.left = e.clientX - r.left + "px";
+  s.style.top = e.clientY - r.top + "px";
+  if (b.id !== "sound") b.appendChild(s);
+  setTimeout(() => s.remove(), 600);
+});
+
+const v = $("bg");
+v.onloadeddata = () => $("sound").hidden = false;
+v.onerror = () => v.remove();
+if (v.error) v.remove(); else if (v.readyState >= 2) $("sound").hidden = false;
+$("sound").onclick = () => {
+  v.muted = !v.muted; v.play();
+  $("sound").textContent = v.muted ? "เปิดเสียง ♪" : "ปิดเสียง ♪";
+};
+</script>
+</body>
+</html>
