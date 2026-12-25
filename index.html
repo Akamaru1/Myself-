@@ -12,7 +12,6 @@
 body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:32px 20px;font-family:Itim,sans-serif;color:var(--ink);background:radial-gradient(var(--dot) 18%,transparent 20%) 0 0/28px 28px var(--bg)}
 #bg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
 .card{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);position:relative;width:100%;max-width:350px;background:var(--paper);border-radius:28px;padding:34px 22px 22px;text-align:center;box-shadow:8px 10px 0 #9a5b7f33;animation:pop .7s var(--spring) both}
-.card::before{content:"";position:absolute;top:-12px;left:50%;width:110px;height:28px;margin-left:-55px;background:#b9dcf5cc;transform:rotate(-4deg)}
 .ava{position:relative;width:156px;height:156px;margin:0 auto;padding:7px;border:3px dashed #f28ab2;border-radius:50%}
 .ava div{width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--bubble);display:grid;place-items:center;font-size:3.5rem;position:relative}
 .ava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -32,16 +31,37 @@ dialog.bye{animation:sheet .25s ease-in reverse forwards}
 dialog::backdrop{background:#2a153040}
 .say{width:fit-content;max-width:92%;margin-bottom:10px;padding:11px 15px;line-height:1.65;background:var(--bubble);border-radius:6px 20px 20px 20px;text-align:left;animation:pop .5s var(--spring) both}
 .close{display:block;margin:14px auto 0}
-#sound{position:fixed;right:14px;top:calc(14px + env(safe-area-inset-top));padding:8px 14px;border-radius:99px;background:#fffc}
+#sound{position:fixed;right:14px;top:calc(14px + env(safe-area-inset-top));}
 @keyframes pop{from{opacity:0;transform:translateY(18px) scale(.9)}}
 @keyframes sheet{from{transform:translateY(100%)}}
 @keyframes rip{to{transform:scale(14);opacity:0}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
+.more.info{color:#fff;border:2px solid #fff;padding:11px 24px;background:repeating-linear-gradient(45deg,#d63d7a 0 8px,#c22f6b 8px 16px);box-shadow:0 5px 0 #7d1c45;text-shadow:0 1px 2px #0006}
+#welcome{position:fixed;inset:0;z-index:10;display:grid;place-content:center;justify-items:center;gap:26px;padding:24px;text-align:center;background:#2a153059;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;transition:opacity .7s ease,transform .7s ease,visibility .7s}
+#welcome h2{font-weight:400;font-size:2.3rem;line-height:1.35;text-shadow:0 3px 14px #0008;animation:pop .9s var(--spring) both}
+#go{padding:14px 34px;border-radius:99px;background:#fff;box-shadow:0 8px 28px #ff7eb688;animation:pop .9s .25s var(--spring) both}
+#welcome.out{opacity:0;transform:scale(1.08);visibility:hidden}
+body:not(.in) .card{animation:none;opacity:0}
+body.in .card{animation:pop .9s .2s var(--spring) both;box-shadow:0 20px 50px #3b154540;border:2px solid #fff9}
+.ava{box-shadow:0 0 28px #f28ab266}
+#sound{display:flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:99px;background:#fffd;color:#43294a;box-shadow:0 6px 18px #0003;z-index:5}
+body:not(.in) #sound{display:none}
+#mute{width:36px;height:36px;border-radius:50%;background:#ffd0e2}
+#vol{width:100px;accent-color:#d63d7a}
+#num{min-width:3.2em;font-size:.95rem;text-align:right}
 </style>
 </head>
 <body>
-<video id="bg" src="bg.mp4" autoplay loop muted playsinline></video>
-<button id="sound" hidden>เปิดเสียง ♪</button>
+<video id="bg" src="bg.mp4" autoplay loop muted preload="auto" playsinline></video>
+<div id="welcome">
+  <h2>Welcome to<br>Tuna’s Profile</h2>
+  <button id="go">Click to continue</button>
+</div>
+<div id="sound">
+  <button id="mute" aria-label="Mute">♪</button>
+  <input id="vol" type="range" min="0" max="100" value="15" aria-label="Volume">
+  <span id="num">15%</span>
+</div>
 <main class="card">
   <div class="ava"><div>🐱<img src="avatar.jpg" alt="รูปโปรไฟล์ของทูน่า" onerror="this.remove()"></div></div>
   <p class="hello">Wanna be my friends? ♡</p>
@@ -52,7 +72,7 @@ dialog::backdrop{background:#2a153040}
     <a class="btn" id="fb" style="background:#c4e1ff" target="_blank" rel="noopener">Facebook</a>
     <a class="btn" id="rb" style="background:#ffe6ad" target="_blank" rel="noopener">Roblox</a>
   </nav>
-  <button class="more" id="open">ทำความรู้จักกันหน่อย ✿</button>
+  <button class="more info" id="open">ดูข้อมูลคร่าวๆ ✿</button>
 </main>
 <dialog id="about" aria-label="ทำความรู้จัก">
   <p class="say">ฮาย~ สวัสดีค้าผม ชื่อ เปา แต่คนส่วนมากจะเรียกว่าทูน่า ยังไงก็ได้ตามสะดวกเลย</p>
@@ -101,30 +121,33 @@ document.addEventListener("pointerdown", e => {
   s.className = "rip";
   s.style.left = e.clientX - r.left + "px";
   s.style.top = e.clientY - r.top + "px";
-  if (b.id !== "sound") b.appendChild(s);
+  b.appendChild(s);
   setTimeout(() => s.remove(), 600);
 });
 
 const v = $("bg");
-v.onloadeddata = () => $("sound").hidden = false;
-v.onerror = () => v.remove();
-if (v.error) v.remove(); else if (v.readyState >= 2) $("sound").hidden = false;
-const label = () => $("sound").textContent = v.muted ? "เปิดเสียง ♪" : "ปิดเสียง ♪";
-const first = e => {
-  if (e.target.closest("#sound")) return;
-  document.removeEventListener("click", first, true);
-  v.muted = false; v.play().then(label).catch(() => {});
+v.onerror = () => { v.remove(); $("sound").remove(); };
+if (v.error) v.onerror();
+const show = () => {
+  const off = v.muted || v.volume === 0;
+  $("mute").textContent = off ? "✕" : "♪";
+  $("num").textContent = $("vol").value + "%";
 };
-v.volume = 0.4;
-v.muted = false;
-v.play().then(label).catch(() => {
-  v.muted = true; v.play().catch(() => {}); label();
-  document.addEventListener("click", first, true);
-});
-$("sound").onclick = () => {
-  document.removeEventListener("click", first, true);
-  v.muted = !v.muted; v.play().catch(() => {}); label();
+$("go").onclick = () => {
+  document.body.classList.add("in");
+  $("welcome").classList.add("out");
+  v.volume = $("vol").value / 100;
+  v.muted = false;
+  v.play().catch(() => {});
+  show();
 };
+$("vol").oninput = () => {
+  v.volume = $("vol").value / 100;
+  v.muted = false;
+  v.play().catch(() => {});
+  show();
+};
+$("mute").onclick = () => { v.muted = !v.muted; show(); };
 </script>
 </body>
 </html>
